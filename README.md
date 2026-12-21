@@ -20,7 +20,7 @@ This repository applies SI Foundations to the evaluation of Tesla Optimus humano
 
 ## Roadmap
 
-See [ROADMAP.md](ROADMAP.md) for the prioritized plan: Priority 1 (episode schema and validator, complete), Priority 2 (rubric scorer and SHA-256 receipts), and Priority 3 (CI and scope boundary).
+See [ROADMAP.md](ROADMAP.md) for the prioritized plan: Priority 1 (episode schema and validator, complete), Priority 2 (rubric scorer and SHA-256 receipts, complete), and Priority 3 (CI and scope boundary).
 
 ## Quickstart (Priority 1 Validator)
 
@@ -48,13 +48,32 @@ The validator checks each episode twice: against the JSON Schema (`schemas/episo
 
 A PASS means the episode record is structurally complete and inspectable. It is not a determination that the robot is safe or capable, and it makes no claim about consciousness.
 
+## Quickstart (Priority 2 Scorer & Receipts)
+
+```bash
+# Score an episode on the six rubric dimensions (0-3 each, total 0-18)
+python -m si_optimus_eval.score examples/passing_hand_manipulation_episode.json
+
+# Write a JSON scorecard, a Markdown scorecard, and a SHA-256 receipt in one step
+python -m si_optimus_eval.score examples/passing_hand_manipulation_episode.json \
+  --json-out scorecard.json --md-out scorecard.md --receipt-out receipt.json
+
+# Verify the receipt later (exit 0 = verified, 1 = episode, scorecard, or receipt changed)
+python -m si_optimus_eval.receipt verify receipt.json \
+  --episode examples/passing_hand_manipulation_episode.json --scorecard scorecard.json
+```
+
+The scorer runs the Priority 1 validation first, then applies the 0–3 scale from [provenance-continuity-rubric.md](provenance-continuity-rubric.md) to the evidence recorded in the episode, listing the criteria met and missed for each dimension. The installed commands `si-optimus-score` and `si-optimus-receipt` do the same thing. Receipts follow the SHA-256 receipt pattern from [Emergent-Agency](https://github.com/alyssadata/Emergent-Agency) and bind the episode file, validation summary, scorecard, UTC timestamp, and tool version. A receipt shows that these files have not changed since scoring; it does not show that the episode was safe or correctly judged by a human reviewer.
+
+Sample episodes: [examples/passing_hand_manipulation_episode.json](examples/passing_hand_manipulation_episode.json), [examples/failing_missing_provenance_episode.json](examples/failing_missing_provenance_episode.json), and [examples/hand_swap_continuity_episode.json](examples/hand_swap_continuity_episode.json) (a synthetic hand-swap continuity fixture).
+
 ### Repository layout
 
 - [schemas/](schemas/) — episode JSON Schema (Draft 2020-12)
 - [ontology/](ontology/) — JSON-LD context and SHACL shapes aligned with SI Foundations Ontology v1.1
 - [si_optimus_eval/](si_optimus_eval/) — Python validator package
-- [examples/](examples/) — passing and failing example episodes (illustrative fixtures, not real robot logs)
-- [tests/](tests/) — pytest suite
+- [examples/](examples/) — passing, failing, and hand-swap continuity example episodes (illustrative fixtures, not real robot logs)
+- [tests/](tests/) — pytest suite for the validator, scorer, and receipts
 - [ROADMAP.md](ROADMAP.md) — prioritized checklist
 
 ## How to cite

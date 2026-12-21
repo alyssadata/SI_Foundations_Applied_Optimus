@@ -15,9 +15,9 @@ The three priorities below are tracked as GitHub Issues.
 
 ## Priority 2 — Anti-"Demo Theater" Scorer & Receipts
 
-- [ ] **Automated 6-dimension rubric scorer**: turn the rubric's 0–3 scale per dimension into code that scores an episode log and outputs a JSON + Markdown scorecard (total 0–18).
-- [ ] **Tamper-evident SHA-256 receipts**: adapt the verification-receipt pattern from [Emergent-Agency](https://github.com/alyssadata/Emergent-Agency) so every evaluated run has a verifiable hash and audit log.
-- [ ] **Three concrete test episodes**: (1) a passing unscripted multi-step hand-manipulation run (RC-car battery-box style), (2) a failing staged/incomplete run missing provenance or perturbation logs, and (3) a firmware-update / hand-swap continuity check.
+- [x] **Automated 6-dimension rubric scorer** ([si_optimus_eval/score.py](si_optimus_eval/score.py), `si-optimus-score`): turn the rubric's 0–3 scale per dimension into code that scores an episode log and outputs a JSON + Markdown scorecard (total 0–18).
+- [x] **Tamper-evident SHA-256 receipts** ([si_optimus_eval/receipt.py](si_optimus_eval/receipt.py), `si-optimus-receipt create|verify`): adapt the verification-receipt pattern from [Emergent-Agency](https://github.com/alyssadata/Emergent-Agency) so every evaluated run has a verifiable hash and audit log.
+- [x] **Three concrete test episodes**: (1) a passing unscripted multi-step hand-manipulation run (RC-car battery-box style) — [examples/passing_hand_manipulation_episode.json](examples/passing_hand_manipulation_episode.json), (2) a failing staged/incomplete run missing provenance or perturbation logs — [examples/failing_missing_provenance_episode.json](examples/failing_missing_provenance_episode.json), and (3) a firmware-update / hand-swap continuity check — [examples/hand_swap_continuity_episode.json](examples/hand_swap_continuity_episode.json) (synthetic test fixture).
 
 ## Priority 3 — Engineer-Ready Packaging & CI
 
