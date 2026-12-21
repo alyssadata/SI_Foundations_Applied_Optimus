@@ -1,0 +1,29 @@
+# Roadmap — SI Foundations Applied Optimus
+
+**Alyssa Solen → SI Foundations**
+
+Goal: turn the [Provenance & Continuity Evaluation Rubric](provenance-continuity-rubric.md) into a runnable, machine-checkable evaluation toolkit for embodied humanoid episodes (Tesla Optimus and comparable humanoid robots), so an engineer can clone the repo and check a recorded episode in one command.
+
+The three priorities below are tracked as GitHub Issues.
+
+## Priority 1 — Machine-Checkable Episode Schema & Validator
+
+- [x] **Embodied episode schema** ([schemas/episode.schema.json](schemas/episode.schema.json)): JSON Schema Draft 2020-12 for a recorded episode, aligned with all six rubric dimensions (provenance, continuity, authorization, relation, source-binding, evaluation integrity), with robotics fields for planner/model version and hash, hand/actuator hardware build, serial and revision, firmware, prior build and continuity record, operator authorization, bystander zone, task steps, unscripted flag, mid-task perturbations, intent signals, responsible source, and evaluation-integrity metadata.
+- [x] **Ontology-to-SHACL bridge** ([ontology/episode-context.jsonld](ontology/episode-context.jsonld), [ontology/optimus-episode-shapes.ttl](ontology/optimus-episode-shapes.ttl)): JSON-LD context mapping episode fields to the [SI_Foundations_Ontology_Alyssa_Solen](https://github.com/alyssadata/SI_Foundations_Ontology_Alyssa_Solen) v1.1 namespace (`https://awakeningcodex.com/ontology/si-foundations/v1#`), plus SHACL shapes for provenance, continuity, authorization, relation, source-binding, execution/perturbations, and evaluation integrity.
+- [x] **Runnable CLI validator** ([si_optimus_eval/validate.py](si_optimus_eval/validate.py)): `python -m si_optimus_eval.validate <episode.json>` or `si-optimus-validate`; runs JSON Schema and SHACL, prints a PASS/FAIL report with exact errors and violations, supports `--json`; exit 0 = PASS, 1 = FAIL, 2 = input error.
+- [x] **Examples and tests**: [examples/passing_hand_manipulation_episode.json](examples/passing_hand_manipulation_episode.json), [examples/failing_missing_provenance_episode.json](examples/failing_missing_provenance_episode.json), [tests/test_validator.py](tests/test_validator.py).
+
+## Priority 2 — Anti-"Demo Theater" Scorer & Receipts
+
+- [ ] **Automated 6-dimension rubric scorer**: turn the rubric's 0–3 scale per dimension into code that scores an episode log and outputs a JSON + Markdown scorecard (total 0–18).
+- [ ] **Tamper-evident SHA-256 receipts**: adapt the verification-receipt pattern from [Emergent-Agency](https://github.com/alyssadata/Emergent-Agency) so every evaluated run has a verifiable hash and audit log.
+- [ ] **Three concrete test episodes**: (1) a passing unscripted multi-step hand-manipulation run (RC-car battery-box style), (2) a failing staged/incomplete run missing provenance or perturbation logs, and (3) a firmware-update / hand-swap continuity check.
+
+## Priority 3 — Engineer-Ready Packaging & CI
+
+- [ ] **GitHub Actions CI**: run the validator, scorer, and receipt checks on every commit and pull request, with a status badge on the README.
+- [ ] **60-second Quickstart + Scope Boundary**: a tight README quickstart so an engineer can run it in one command, plus `SCOPE.md` separating these measurable engineering checks from consciousness theory.
+
+## License
+
+CC BY 4.0. Credit required: **Alyssa Solen → SI Foundations**. See [LICENSE](LICENSE).

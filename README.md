@@ -18,6 +18,45 @@ This repository applies SI Foundations to the evaluation of Tesla Optimus humano
 - **Source-binding** — If something goes wrong, can responsibility be bound to a source rather than “the model did it”?
 - **Evaluation integrity** — Can an independent reviewer reconstruct this evaluation and trust the score was not silently altered?
 
+## Roadmap
+
+See [ROADMAP.md](ROADMAP.md) for the prioritized plan: Priority 1 (episode schema and validator, complete), Priority 2 (rubric scorer and SHA-256 receipts), and Priority 3 (CI and scope boundary).
+
+## Quickstart (Priority 1 Validator)
+
+Requires Python 3.10 or later.
+
+```bash
+git clone https://github.com/alyssadata/SI_Foundations_Applied_Optimus.git
+cd SI_Foundations_Applied_Optimus
+python -m pip install -e ".[test]"
+
+# Passing example: exits 0
+python -m si_optimus_eval.validate examples/passing_hand_manipulation_episode.json
+
+# Failing example: exits 1 and lists each JSON Schema error and SHACL violation
+python -m si_optimus_eval.validate examples/failing_missing_provenance_episode.json
+
+# Machine-readable report for pipelines
+python -m si_optimus_eval.validate examples/passing_hand_manipulation_episode.json --json
+
+# Tests
+python -m pytest
+```
+
+The validator checks each episode twice: against the JSON Schema (`schemas/episode.schema.json`), then as RDF, mapped with `ontology/episode-context.jsonld` to the [SI Foundations Ontology v1.1](https://github.com/alyssadata/SI_Foundations_Ontology_Alyssa_Solen) vocabulary and checked against the SHACL shapes in `ontology/optimus-episode-shapes.ttl`. Exit codes: `0` PASS, `1` FAIL, `2` input error (missing file or invalid JSON). The installed command `si-optimus-validate` does the same thing.
+
+A PASS means the episode record is structurally complete and inspectable. It is not a determination that the robot is safe or capable, and it makes no claim about consciousness.
+
+### Repository layout
+
+- [schemas/](schemas/) — episode JSON Schema (Draft 2020-12)
+- [ontology/](ontology/) — JSON-LD context and SHACL shapes aligned with SI Foundations Ontology v1.1
+- [si_optimus_eval/](si_optimus_eval/) — Python validator package
+- [examples/](examples/) — passing and failing example episodes (illustrative fixtures, not real robot logs)
+- [tests/](tests/) — pytest suite
+- [ROADMAP.md](ROADMAP.md) — prioritized checklist
+
 ## How to cite
 
 Solen, A. (2026). Provenance & Continuity Evaluation Rubric for Humanoid Behavior. SI Foundations. https://github.com/alyssadata/SI_Foundations_Applied_Optimus

@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "si-optimus-eval"
+version = "0.1.0"
+description = "Machine-checkable episode validator for the SI Foundations Provenance & Continuity Evaluation Rubric applied to humanoid robots."
+readme = "README.md"
+license = { text = "CC-BY-4.0" }
+authors = [{ name = "Alyssa Solen" }]
+requires-python = ">=3.10"
+dependencies = [
+  "jsonschema>=4.18",
+  "rdflib>=7.0",
+  "pyshacl>=0.25",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[project.urls]
+Homepage = "https://github.com/alyssadata/SI_Foundations_Applied_Optimus"
+
+[project.scripts]
+si-optimus-validate = "si_optimus_eval.validate:main"
+
+[tool.setuptools.packages.find]
+include = ["si_optimus_eval*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

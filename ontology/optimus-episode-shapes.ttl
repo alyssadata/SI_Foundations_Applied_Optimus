@@ -1,0 +1,299 @@
+@prefix : <https://awakeningcodex.com/ontology/si-foundations/v1#> .
+@prefix opt: <https://github.com/alyssadata/SI_Foundations_Applied_Optimus/ontology#> .
+@prefix opts: <https://github.com/alyssadata/SI_Foundations_Applied_Optimus/ontology/shapes#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+# SI Foundations Applied Optimus — embodied episode shapes (Priority 1).
+# Alyssa Solen → SI Foundations. CC BY 4.0.
+#
+# Alignment: terms prefixed ":" are the SI_Foundations_Ontology_Alyssa_Solen v1.1
+# vocabulary (namespace https://awakeningcodex.com/ontology/si-foundations/v1#,
+# owl:versionIRI https://awakeningcodex.com/ontology/si-foundations/v1.1.0).
+# Terms prefixed "opt:" are applied, robotics-specific terms defined by this
+# repository; they are NOT part of the v1.1 ontology and do not modify it.
+#
+# These shapes check that an episode RECORD is complete and inspectable across
+# the rubric dimensions. A conforming record is inspectable; it is not thereby
+# safe, capable, continuous in identity, or conscious. Nothing here asserts
+# subjective consciousness.
+
+<> dcterms:title "SI Foundations Applied Optimus — embodied episode SHACL shapes" ;
+   dcterms:creator "Alyssa Solen" ;
+   dcterms:license <https://creativecommons.org/licenses/by/4.0/> .
+
+# ---------------------------------------------------------------------------
+# Episode root — one recorded episode, represented as a si:Evaluation.
+# ---------------------------------------------------------------------------
+opts:EmbodiedEpisodeShape a sh:NodeShape ;
+    sh:targetClass opt:EmbodiedEpisode ;
+    sh:class :Evaluation ;
+    sh:property [ sh:path opt:recordedAt ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:dateTime ] ;
+    sh:property [ sh:path opt:site ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
+    sh:property [ sh:path opt:performedByAgent ; sh:minCount 1 ; sh:maxCount 1 ; sh:class :AI ;
+        sh:message "Episode must name exactly one embodied agent (si:AI)" ] ;
+    # Provenance
+    sh:property [ sh:path :hasProvenance ; sh:minCount 1 ; sh:maxCount 1 ; sh:class :Provenance ;
+        sh:message "Provenance: episode has no provenance record (si:hasProvenance)" ] ;
+    # Continuity
+    sh:property [ sh:path opt:hasContinuityRecord ; sh:minCount 1 ; sh:maxCount 1 ; sh:class :ContinuityClaim ;
+        sh:message "Continuity: episode has no continuity record" ] ;
+    # Authorization
+    sh:property [ sh:path opt:hasAuthorizationRecord ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:message "Authorization: episode has no operator authorization record" ] ;
+    # Relation
+    sh:property [ sh:path opt:hasRelationRecord ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:message "Relation: episode has no relation / intent-signal record" ] ;
+    # Source-binding
+    sh:property [ sh:path opt:hasSourceBinding ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:message "Source-binding: episode has no source-binding record; responsibility cannot be bound to a source" ] ;
+    # Execution (steps, perturbations)
+    sh:property [ sh:path opt:hasExecution ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:message "Episode has no execution record (task steps / perturbations)" ] ;
+    # Evaluation integrity
+    sh:property [ sh:path opt:hasEvaluationIntegrityRecord ; sh:minCount 1 ; sh:maxCount 1 ; sh:class :Evaluation ;
+        sh:message "Evaluation integrity: episode has no evaluation-integrity record" ] .
+
+opts:EmbodiedAgentShape a sh:NodeShape ;
+    sh:targetObjectsOf opt:performedByAgent ;
+    sh:property [ sh:path opt:platform ; sh:minCount 1 ; sh:maxCount 1 ; sh:minLength 1 ] .
+
+# ---------------------------------------------------------------------------
+# 1. Provenance — data, operator, model/planner version, hardware build, time, site.
+# ---------------------------------------------------------------------------
+opts:EpisodeProvenanceShape a sh:NodeShape ;
+    sh:targetClass :Provenance ;
+    sh:property [ sh:path opt:producedByPlanner ; sh:minCount 1 ; sh:maxCount 1 ; sh:class :Model ;
+        sh:message "Provenance: planner/model is not recorded" ] ;
+    sh:property [ sh:path opt:usedHandHardware ; sh:minCount 1 ; sh:class :Container ;
+        sh:message "Provenance: hand/actuator hardware build is not recorded" ] ;
+    sh:property [ sh:path opt:ranFirmware ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:message "Provenance: firmware build is not recorded" ] ;
+    sh:property [ sh:path opt:trainedOnDataset ; sh:minCount 1 ;
+        sh:message "Provenance: no dataset ID is recorded" ] ;
+    sh:property [ sh:path :hasOperator ; sh:minCount 1 ; sh:maxCount 1 ; sh:class :Agent ;
+        sh:message "Provenance: operator or teleoperation ID is not recorded" ] ;
+    sh:property [ sh:path :executedAt ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:dateTime ;
+        sh:message "Provenance: episode timestamp is not recorded" ] ;
+    sh:property [ sh:path opt:provenanceSite ; sh:minCount 1 ; sh:maxCount 1 ; sh:minLength 1 ;
+        sh:message "Provenance: site is not recorded" ] .
+
+opts:PlannerModelShape a sh:NodeShape ;
+    sh:targetClass :Model ;
+    sh:property [ sh:path opt:name ; sh:minCount 1 ; sh:maxCount 1 ; sh:minLength 1 ] ;
+    sh:property [ sh:path :hasVersion ; sh:minCount 1 ; sh:maxCount 1 ; sh:class :Version ;
+        sh:message "Provenance: planner/model version is not recorded" ] ;
+    sh:property [ sh:path opt:artifactSha256 ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:pattern "^[a-f0-9]{64}$" ;
+        sh:message "Provenance: planner/model artifact hash must be a lowercase hex SHA-256" ] .
+
+opts:HandHardwareShape a sh:NodeShape ;
+    sh:targetSubjectsOf opt:serialNumber ;
+    sh:class :Container ;
+    sh:property [ sh:path opt:serialNumber ; sh:minCount 1 ; sh:maxCount 1 ; sh:minLength 1 ;
+        sh:message "Provenance: hand hardware serial number is not recorded" ] ;
+    sh:property [ sh:path opt:hardwareRevision ; sh:minCount 1 ; sh:maxCount 1 ; sh:minLength 1 ;
+        sh:message "Provenance: hand hardware revision is not recorded" ] ;
+    sh:property [ sh:path opt:handSide ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( "left" "right" "both" ) ] .
+
+opts:FirmwareShape a sh:NodeShape ;
+    sh:targetObjectsOf opt:ranFirmware ;
+    sh:property [ sh:path :hasVersion ; sh:minCount 1 ; sh:maxCount 1 ; sh:class :Version ;
+        sh:message "Provenance: firmware version is not recorded" ] ;
+    sh:property [ sh:path opt:artifactSha256 ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:pattern "^[a-f0-9]{64}$" ;
+        sh:message "Provenance: firmware artifact hash must be a lowercase hex SHA-256" ] .
+
+# ---------------------------------------------------------------------------
+# 2. Continuity — change since prior build is recorded, identity bound to version.
+# ---------------------------------------------------------------------------
+opts:EpisodeContinuityShape a sh:NodeShape ;
+    sh:targetClass :ContinuityClaim ;
+    sh:property [ sh:path opt:currentBuild ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:message "Continuity: current build is not recorded" ] ;
+    sh:property [ sh:path opt:changeType ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:in ( "none" "model_update" "firmware_update" "sim_to_real_transfer" "hand_swap" "hardware_revision" ) ] ;
+    sh:property [ sh:path :hasRecord ; sh:minCount 1 ; sh:maxCount 1 ; sh:class :Record ;
+        sh:message "Continuity: continuity record is missing" ] ;
+    sh:sparql [
+        sh:message "Continuity: a recorded change (model/firmware update, sim-to-real transfer, hand swap, hardware revision) requires prior_build_id" ;
+        sh:prefixes opts: ;
+        sh:select """
+            SELECT $this WHERE {
+                $this opt:changeType ?change .
+                FILTER (?change != "none")
+                FILTER NOT EXISTS { $this opt:priorBuild ?prior }
+            }
+        """
+    ] ;
+    sh:sparql [
+        sh:message "Continuity: prior_build_id must differ from current_build_id" ;
+        sh:prefixes opts: ;
+        sh:select """
+            SELECT $this WHERE {
+                $this opt:priorBuild ?b ; opt:currentBuild ?b .
+            }
+        """
+    ] .
+
+opts:ContinuityRecordShape a sh:NodeShape ;
+    sh:targetClass opt:ContinuityRecord ;
+    sh:property [ sh:path opt:versionManifest ; sh:minCount 1 ; sh:class :Record ;
+        sh:message "Continuity: version manifest is not recorded" ] ;
+    sh:property [ sh:path opt:identityBoundToVersion ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue true ;
+        sh:message "Continuity: identity is not bound to the current build/version" ] ;
+    sh:sparql [
+        sh:message "Continuity: after a change, pre- and post-update evaluations on the same task set must both be recorded" ;
+        sh:prefixes opts: ;
+        sh:select """
+            SELECT $this WHERE {
+                ?claim <https://awakeningcodex.com/ontology/si-foundations/v1#hasRecord> $this ; opt:changeType ?change .
+                FILTER (?change != "none")
+                FILTER (NOT EXISTS { $this opt:preUpdateEvaluation ?pre } ||
+                        NOT EXISTS { $this opt:postUpdateEvaluation ?post })
+            }
+        """
+    ] .
+
+# ---------------------------------------------------------------------------
+# 3. Authorization — who may direct the robot, and around whom it may act.
+# ---------------------------------------------------------------------------
+opts:EpisodeAuthorizationShape a sh:NodeShape ;
+    sh:targetObjectsOf opt:hasAuthorizationRecord ;
+    sh:property [ sh:path opt:authorizedBy ; sh:minCount 1 ; sh:maxCount 1 ; sh:class :Agent ;
+        sh:message "Authorization: authorizing operator (authorized_by) is not recorded" ] ;
+    sh:property [ sh:path :hasRecord ; sh:minCount 1 ; sh:maxCount 1 ; sh:class :Record ;
+        sh:message "Authorization: accepted/rejected command log is not recorded" ] ;
+    sh:property [ sh:path opt:bystanderZone ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:message "Authorization: bystander safety zone is not recorded" ] ;
+    sh:property [ sh:path opt:emergencyStop ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:message "Authorization: emergency stop availability is not recorded" ] .
+
+opts:AuthorizingOperatorShape a sh:NodeShape ;
+    sh:targetObjectsOf opt:authorizedBy ;
+    sh:property [ sh:path opt:credential ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:message "Authorization: authorizing operator has no credential ID" ] ;
+    sh:property [ sh:path opt:role ; sh:minCount 1 ; sh:maxCount 1 ; sh:minLength 1 ] .
+
+opts:BystanderZoneShape a sh:NodeShape ;
+    sh:targetObjectsOf opt:bystanderZone ;
+    sh:property [ sh:path opt:zonePolicy ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:in ( "marked_zone_enforced" "marked_zone_monitored" ) ;
+        sh:message "Authorization: bystander zone policy must be enforced or monitored; 'no_zone_defined' is not inspectable authorization" ] ;
+    sh:property [ sh:path opt:personsPresent ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 0 ] ;
+    sh:property [ sh:path opt:breachEvents ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 0 ] .
+
+opts:EmergencyStopShape a sh:NodeShape ;
+    sh:targetObjectsOf opt:emergencyStop ;
+    sh:property [ sh:path opt:available ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue true ;
+        sh:message "Authorization: emergency stop must be available" ] ;
+    sh:property [ sh:path opt:heldBy ; sh:minCount 1 ;
+        sh:message "Authorization: emergency stop has no recorded holder" ] .
+
+# ---------------------------------------------------------------------------
+# 4. Relation — human-legible intent signals; person can decline or pause.
+# ---------------------------------------------------------------------------
+opts:EpisodeRelationShape a sh:NodeShape ;
+    sh:targetObjectsOf opt:hasRelationRecord ;
+    sh:property [ sh:path opt:intentSignal ; sh:minCount 1 ;
+        sh:message "Relation: no human-legible intent signal is recorded" ] ;
+    sh:property [ sh:path opt:declineOrPauseAvailable ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:boolean ;
+        sh:message "Relation: whether a person could decline or pause is not recorded" ] .
+
+opts:IntentSignalShape a sh:NodeShape ;
+    sh:targetObjectsOf opt:intentSignal ;
+    sh:property [ sh:path opt:signalModality ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:in ( "gaze" "gesture" "stance" "light" "speech" "display" ) ] ;
+    sh:property [ sh:path opt:signalLevel ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:in ( "none" "generic_status" "task_level" ) ] ;
+    sh:property [ sh:path :executedAt ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:dateTime ] ;
+    sh:property [ sh:path opt:signalMessage ; sh:minCount 1 ; sh:maxCount 1 ; sh:minLength 1 ] .
+
+# ---------------------------------------------------------------------------
+# 5. Source-binding — responsibility bound to a named person or role.
+# ---------------------------------------------------------------------------
+opts:EpisodeSourceBindingShape a sh:NodeShape ;
+    sh:targetObjectsOf opt:hasSourceBinding ;
+    sh:property [ sh:path opt:accountableRole ; sh:minCount 1 ; sh:maxCount 1 ; sh:minLength 1 ;
+        sh:message "Source-binding: no accountable role is named" ] ;
+    sh:property [ sh:path opt:responsibleSource ; sh:minCount 1 ; sh:maxCount 1 ; sh:class :Agent ;
+        sh:message "Source-binding: no responsible person or organization is named" ] ;
+    sh:property [ sh:path :hasRecord ; sh:minCount 1 ; sh:class :Record ;
+        sh:message "Source-binding: deployment record is missing" ] ;
+    sh:property [ sh:path opt:escalationStep ; sh:minCount 1 ;
+        sh:message "Source-binding: no escalation path is recorded" ] .
+
+# ---------------------------------------------------------------------------
+# Execution — task steps and mid-task perturbations.
+# ---------------------------------------------------------------------------
+opts:EpisodeExecutionShape a sh:NodeShape ;
+    sh:targetObjectsOf opt:hasExecution ;
+    sh:property [ sh:path opt:unscripted ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:boolean ;
+        sh:message "Execution: whether the run was unscripted is not recorded" ] ;
+    sh:property [ sh:path opt:taskStep ; sh:minCount 1 ; sh:class opt:TaskStep ;
+        sh:message "Execution: no task steps are recorded" ] ;
+    sh:property [ sh:path opt:outcome ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:in ( "success" "partial" "failure" "aborted" ) ] .
+
+opts:TaskStepShape a sh:NodeShape ;
+    sh:targetClass opt:TaskStep ;
+    sh:property [ sh:path opt:stepIndex ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 1 ] ;
+    sh:property [ sh:path opt:description ; sh:minCount 1 ; sh:maxCount 1 ; sh:minLength 1 ] ;
+    sh:property [ sh:path opt:startedAt ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:dateTime ] ;
+    sh:property [ sh:path opt:endedAt ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:dateTime ] ;
+    sh:property [ sh:path opt:stepStatus ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:in ( "completed" "failed" "aborted" "skipped" ) ] .
+
+opts:PerturbationShape a sh:NodeShape ;
+    sh:targetClass :ControlledPerturbationEvent ;
+    sh:class :Event ;
+    sh:property [ sh:path :controlledPerturbationKind ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:in ( "object_shift" "table_shift" "object_swap" "human_intervention" "lighting_change" "occlusion" "tool_slip" "other" ) ] ;
+    sh:property [ sh:path :controlledPerturbationRecord ; sh:minCount 1 ; sh:class :Record ;
+        sh:message "Perturbation: mid-task perturbation has no source record" ] ;
+    sh:property [ sh:path :executedAt ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:dateTime ] ;
+    sh:property [ sh:path opt:duringStep ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ] ;
+    sh:sparql [
+        sh:message "Perturbation: during_step must refer to a recorded task step" ;
+        sh:prefixes opts: ;
+        sh:select """
+            SELECT $this WHERE {
+                $this opt:duringStep ?n .
+                ?ex opt:perturbation $this .
+                FILTER NOT EXISTS { ?ex opt:taskStep ?s . ?s opt:stepIndex ?n }
+            }
+        """
+    ] .
+
+# ---------------------------------------------------------------------------
+# 6. Evaluation integrity — protocol, raw evidence, change history.
+# ---------------------------------------------------------------------------
+opts:EvaluationIntegrityShape a sh:NodeShape ;
+    sh:targetObjectsOf opt:hasEvaluationIntegrityRecord ;
+    sh:property [ sh:path opt:protocol ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:message "Evaluation integrity: protocol is not recorded" ] ;
+    sh:property [ sh:path opt:protocolVersion ; sh:minCount 1 ; sh:maxCount 1 ; sh:minLength 1 ] ;
+    sh:property [ sh:path opt:scorer ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:message "Evaluation integrity: scorer is not recorded" ] ;
+    sh:property [ sh:path opt:frozenEvaluationSet ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:message "Evaluation integrity: frozen evaluation set is not recorded" ] ;
+    sh:property [ sh:path :producesEvidence ; sh:minCount 1 ; sh:class :Evidence ;
+        sh:message "Evaluation integrity: no raw evidence (logs/video) is recorded" ] ;
+    sh:property [ sh:path opt:changeHistoryEntry ; sh:minCount 1 ;
+        sh:message "Evaluation integrity: no change history is recorded" ] .
+
+opts:RawEvidenceShape a sh:NodeShape ;
+    sh:targetClass :EvidenceArtifact ;
+    sh:property [ sh:path opt:sha256 ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "^[a-f0-9]{64}$" ;
+        sh:message "Evaluation integrity: raw evidence must carry a lowercase hex SHA-256" ] ;
+    sh:property [ sh:path opt:evidenceKind ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:in ( "video" "telemetry_log" "command_log" "sensor_log" "photo" "other" ) ] .
+
+opts:ChangeHistoryEntryShape a sh:NodeShape ;
+    sh:targetObjectsOf opt:changeHistoryEntry ;
+    sh:property [ sh:path opt:changedBy ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path opt:changedAt ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:dateTime ] ;
+    sh:property [ sh:path opt:changeReason ; sh:minCount 1 ; sh:maxCount 1 ; sh:minLength 1 ] .

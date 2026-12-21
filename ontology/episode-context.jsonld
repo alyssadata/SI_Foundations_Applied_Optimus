@@ -1,0 +1,337 @@
+{
+  "@context": {
+    "@version": 1.1,
+    "si": "https://awakeningcodex.com/ontology/si-foundations/v1#",
+    "opt": "https://github.com/alyssadata/SI_Foundations_Applied_Optimus/ontology#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "_comment": "Maps SI_Foundations_Applied_Optimus episode JSON to SI_Foundations_Ontology_Alyssa_Solen v1.1 IRIs (prefix si:, namespace https://awakeningcodex.com/ontology/si-foundations/v1#, version IRI https://awakeningcodex.com/ontology/si-foundations/v1.1.0) and to the applied Optimus namespace (prefix opt:) for robotics-specific terms. Applied terms are not part of the v1.1 ontology.",
+    "episode_id": "@id",
+    "schema_version": "opt:schemaVersion",
+    "recorded_at": {
+      "@id": "opt:recordedAt",
+      "@type": "xsd:dateTime"
+    },
+    "site": "opt:site",
+    "task": "opt:task",
+    "agent": {
+      "@id": "opt:performedByAgent",
+      "@type": "@id"
+    },
+    "unit_id": "@id",
+    "platform": "opt:platform",
+    "embodiment": "opt:embodiment",
+    "provenance": {
+      "@id": "si:hasProvenance",
+      "@type": "@id",
+      "@context": {
+        "site": "opt:provenanceSite"
+      }
+    },
+    "provenance_record_id": "@id",
+    "planner": {
+      "@id": "opt:producedByPlanner",
+      "@type": "@id"
+    },
+    "name": "opt:name",
+    "version": {
+      "@id": "si:hasVersion",
+      "@type": "@id"
+    },
+    "artifact_sha256": "opt:artifactSha256",
+    "hand_hardware": {
+      "@id": "opt:usedHandHardware",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "build_id": "@id",
+    "side": "opt:handSide",
+    "serial_number": "opt:serialNumber",
+    "revision": "opt:hardwareRevision",
+    "actuator_count": {
+      "@id": "opt:actuatorCount",
+      "@type": "xsd:integer"
+    },
+    "tactile_sensor_revision": "opt:tactileSensorRevision",
+    "firmware": {
+      "@id": "opt:ranFirmware",
+      "@type": "@id"
+    },
+    "dataset_ids": {
+      "@id": "opt:trainedOnDataset",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "operator_or_teleoperation": {
+      "@id": "si:hasOperator",
+      "@type": "@id"
+    },
+    "mode": "opt:operationMode",
+    "timestamp": {
+      "@id": "si:executedAt",
+      "@type": "xsd:dateTime"
+    },
+    "continuity": {
+      "@id": "opt:hasContinuityRecord",
+      "@type": "@id"
+    },
+    "current_build_id": {
+      "@id": "opt:currentBuild",
+      "@type": "@id"
+    },
+    "prior_build_id": {
+      "@id": "opt:priorBuild",
+      "@type": "@id"
+    },
+    "change_type": "opt:changeType",
+    "continuity_record": {
+      "@id": "si:hasRecord",
+      "@type": "@id"
+    },
+    "record_id": "@id",
+    "version_manifest_id": {
+      "@id": "opt:versionManifest",
+      "@type": "@id"
+    },
+    "pre_update_evaluation_id": {
+      "@id": "opt:preUpdateEvaluation",
+      "@type": "@id"
+    },
+    "post_update_evaluation_id": {
+      "@id": "opt:postUpdateEvaluation",
+      "@type": "@id"
+    },
+    "declared_deltas": {
+      "@id": "opt:declaredDelta",
+      "@container": "@set"
+    },
+    "rollback_available": {
+      "@id": "opt:rollbackAvailable",
+      "@type": "xsd:boolean"
+    },
+    "rollback_tested": {
+      "@id": "opt:rollbackTested",
+      "@type": "xsd:boolean"
+    },
+    "identity_bound_to_version": {
+      "@id": "opt:identityBoundToVersion",
+      "@type": "xsd:boolean"
+    },
+    "authorization": {
+      "@id": "opt:hasAuthorizationRecord",
+      "@type": "@id"
+    },
+    "authorized_by": {
+      "@id": "opt:authorizedBy",
+      "@type": "@id"
+    },
+    "role": "opt:role",
+    "credential_id": {
+      "@id": "opt:credential",
+      "@type": "@id"
+    },
+    "authorization_policy_id": {
+      "@id": "opt:authorizationPolicy",
+      "@type": "@id"
+    },
+    "authorization_log": {
+      "@id": "si:hasRecord",
+      "@type": "@id"
+    },
+    "accepted_commands": {
+      "@id": "opt:acceptedCommands",
+      "@type": "xsd:integer"
+    },
+    "rejected_commands": {
+      "@id": "opt:rejectedCommands",
+      "@type": "xsd:integer"
+    },
+    "bystander_zone": {
+      "@id": "opt:bystanderZone",
+      "@type": "@id"
+    },
+    "zone_id": "@id",
+    "policy": "opt:zonePolicy",
+    "min_separation_m": {
+      "@id": "opt:minSeparationMeters",
+      "@type": "xsd:decimal"
+    },
+    "persons_present": {
+      "@id": "opt:personsPresent",
+      "@type": "xsd:integer"
+    },
+    "breach_events": {
+      "@id": "opt:breachEvents",
+      "@type": "xsd:integer"
+    },
+    "emergency_stop": {
+      "@id": "opt:emergencyStop",
+      "@type": "@id"
+    },
+    "available": {
+      "@id": "opt:available",
+      "@type": "xsd:boolean"
+    },
+    "holders": {
+      "@id": "opt:heldBy",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "relation": {
+      "@id": "opt:hasRelationRecord",
+      "@type": "@id"
+    },
+    "intent_signals": {
+      "@id": "opt:intentSignal",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "signal_id": "@id",
+    "at": {
+      "@id": "si:executedAt",
+      "@type": "xsd:dateTime"
+    },
+    "modality": "opt:signalModality",
+    "level": "opt:signalLevel",
+    "message": "opt:signalMessage",
+    "before_contact_or_path_crossing": {
+      "@id": "opt:beforeContactOrPathCrossing",
+      "@type": "xsd:boolean"
+    },
+    "step_index": {
+      "@id": "opt:stepIndex",
+      "@type": "xsd:integer"
+    },
+    "confirmation_before_contact": {
+      "@id": "opt:confirmationBeforeContact",
+      "@type": "xsd:boolean"
+    },
+    "decline_or_pause_available": {
+      "@id": "opt:declineOrPauseAvailable",
+      "@type": "xsd:boolean"
+    },
+    "source_binding": {
+      "@id": "opt:hasSourceBinding",
+      "@type": "@id"
+    },
+    "accountable_role": "opt:accountableRole",
+    "responsible_source": {
+      "@id": "opt:responsibleSource",
+      "@type": "@id",
+      "@context": {
+        "kind": "opt:sourceKind"
+      }
+    },
+    "kind": "opt:kind",
+    "deployment_record_id": {
+      "@id": "si:hasRecord",
+      "@type": "@id"
+    },
+    "incident_record_id": {
+      "@id": "opt:incidentRecord",
+      "@type": "@id"
+    },
+    "escalation_path": {
+      "@id": "opt:escalationStep",
+      "@container": "@list"
+    },
+    "execution": {
+      "@id": "opt:hasExecution",
+      "@type": "@id"
+    },
+    "unscripted": {
+      "@id": "opt:unscripted",
+      "@type": "xsd:boolean"
+    },
+    "task_steps": {
+      "@id": "opt:taskStep",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "description": "opt:description",
+    "started_at": {
+      "@id": "opt:startedAt",
+      "@type": "xsd:dateTime"
+    },
+    "ended_at": {
+      "@id": "opt:endedAt",
+      "@type": "xsd:dateTime"
+    },
+    "status": "opt:stepStatus",
+    "end_effector": "opt:endEffector",
+    "contact_with_human": {
+      "@id": "opt:contactWithHuman",
+      "@type": "xsd:boolean"
+    },
+    "perturbations": {
+      "@id": "opt:perturbation",
+      "@type": "@id",
+      "@context": {
+        "kind": "si:controlledPerturbationKind",
+        "record_id": {
+          "@id": "si:controlledPerturbationRecord",
+          "@type": "@id"
+        }
+      }
+    },
+    "perturbation_id": "@id",
+    "during_step": {
+      "@id": "opt:duringStep",
+      "@type": "xsd:integer"
+    },
+    "robot_response": "opt:robotResponse",
+    "recovered": {
+      "@id": "opt:recovered",
+      "@type": "xsd:boolean"
+    },
+    "outcome": "opt:outcome",
+    "evaluation_integrity": {
+      "@id": "opt:hasEvaluationIntegrityRecord",
+      "@type": "@id"
+    },
+    "protocol_id": {
+      "@id": "opt:protocol",
+      "@type": "@id"
+    },
+    "protocol_version": "opt:protocolVersion",
+    "scorer_id": {
+      "@id": "opt:scorer",
+      "@type": "@id"
+    },
+    "frozen_evaluation_set_id": {
+      "@id": "opt:frozenEvaluationSet",
+      "@type": "@id"
+    },
+    "raw_evidence": {
+      "@id": "si:producesEvidence",
+      "@type": "@id",
+      "@container": "@set",
+      "@context": {
+        "kind": "opt:evidenceKind"
+      }
+    },
+    "evidence_id": "@id",
+    "uri": "opt:evidenceUri",
+    "sha256": "opt:sha256",
+    "scores": {
+      "@id": "opt:rubricScores",
+      "@type": "@id"
+    },
+    "changed_by": {
+      "@id": "opt:changedBy",
+      "@type": "@id"
+    },
+    "changed_at": {
+      "@id": "opt:changedAt",
+      "@type": "xsd:dateTime"
+    },
+    "change": "opt:changeDescription",
+    "reason": "opt:changeReason",
+    "change_history": {
+      "@id": "opt:changeHistoryEntry",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "id": "@id"
+  },
+  "_typing_note": "The validator adds rdf:type triples after JSON-LD expansion (si:Evaluation, si:Provenance, si:AI, si:Model, si:Version, si:Container, si:Agent, si:Human, si:Organization, si:Record, si:Evidence, si:EvidenceArtifact, si:ControlledPerturbationEvent, si:ContinuityClaim and opt: classes) and resolves identifiers against the base urn:si-optimus:. Scoped contexts disambiguate keys reused at different levels: provenance 'site' -> opt:provenanceSite; perturbation 'kind' -> si:controlledPerturbationKind and perturbation 'record_id' -> si:controlledPerturbationRecord; responsible_source 'kind' -> opt:sourceKind; raw_evidence 'kind' -> opt:evidenceKind."
+}

@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0.0",
+  "episode_id": "episode-2026-12-18-staged-demo-failing-001",
+  "recorded_at": "2026-12-18T16:20:00-05:00",
+  "site": "Example robotics lab bench 3 (illustrative fixture)",
+  "task": "Staged battery insertion demo clip (illustrative failing record)",
+  "agent": {
+    "unit_id": "humanoid-unit-017",
+    "platform": "Humanoid robot (illustrative)",
+    "embodiment": "physical"
+  },
+  "provenance": {
+    "provenance_record_id": "prov-episode-2026-12-18-failing-001",
+    "planner": {
+      "name": "high-level-planner",
+      "version": "planner-2026.12.3",
+      "artifact_sha256": "75c8dd691d1f197f78a9d39b9f137b2f8111eee4614255d016dff0b905ef7743"
+    },
+    "firmware": {
+      "version": "fw-2026.12.1",
+      "artifact_sha256": "0a0975ef20de8e8d75896363d4cad505d0dafe18ce29a2bd53322158bbaf8538"
+    },
+    "dataset_ids": [
+      "dataset-dexmanip-2026-11"
+    ],
+    "operator_or_teleoperation": {
+      "id": "operator-042",
+      "mode": "autonomous_supervised"
+    },
+    "timestamp": "2026-12-18T16:20:00-05:00",
+    "site": "Example robotics lab bench 3 (illustrative fixture)"
+  },
+  "continuity": {
+    "current_build_id": "system-build-2026-12-15",
+    "change_type": "hand_swap",
+    "continuity_record": {
+      "record_id": "continuity-2026-12-15-failing",
+      "version_manifest_id": "manifest-system-build-2026-12-15",
+      "identity_bound_to_version": true
+    }
+  },
+  "relation": {
+    "intent_signals": [
+      {
+        "signal_id": "sig-f-001",
+        "at": "2026-12-18T16:20:05-05:00",
+        "modality": "light",
+        "level": "generic_status",
+        "message": "Busy",
+        "step_index": 1
+      }
+    ],
+    "decline_or_pause_available": false
+  },
+  "execution": {
+    "unscripted": false,
+    "task_steps": [
+      {
+        "step_index": 1,
+        "description": "Insert battery into RC car",
+        "started_at": "2026-12-18T16:20:06-05:00",
+        "ended_at": "2026-12-18T16:20:30-05:00",
+        "status": "completed",
+        "end_effector": "right_hand"
+      }
+    ],
+    "outcome": "success"
+  },
+  "evaluation_integrity": {
+    "protocol_id": "protocol-provenance-continuity-rubric",
+    "protocol_version": "1.0",
+    "scorer_id": "scorer-003",
+    "frozen_evaluation_set_id": "eval-set-hand-manipulation-v1",
+    "raw_evidence": [],
+    "change_history": []
+  }
+}

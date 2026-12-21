@@ -1,0 +1,250 @@
+{
+  "schema_version": "1.0.0",
+  "episode_id": "episode-2026-12-18-rc-car-battery-001",
+  "recorded_at": "2026-12-18T14:02:00-05:00",
+  "site": "Example robotics lab bench 3 (illustrative fixture)",
+  "task": "Unscripted multi-step hand manipulation: open RC car battery box, unscrew cover, insert two AA batteries, replace and screw cover",
+  "agent": {
+    "unit_id": "humanoid-unit-017",
+    "platform": "Humanoid robot (illustrative)",
+    "embodiment": "physical"
+  },
+  "provenance": {
+    "provenance_record_id": "prov-episode-2026-12-18-001",
+    "planner": {
+      "name": "high-level-planner",
+      "version": "planner-2026.12.3",
+      "artifact_sha256": "75c8dd691d1f197f78a9d39b9f137b2f8111eee4614255d016dff0b905ef7743"
+    },
+    "hand_hardware": [
+      {
+        "build_id": "hand-build-R-v3.2",
+        "side": "right",
+        "serial_number": "HX-R-004217",
+        "revision": "v3.2",
+        "actuator_count": 22,
+        "tactile_sensor_revision": "ts-2.1"
+      },
+      {
+        "build_id": "hand-build-L-v3.2",
+        "side": "left",
+        "serial_number": "HX-L-004190",
+        "revision": "v3.2",
+        "actuator_count": 22,
+        "tactile_sensor_revision": "ts-2.1"
+      }
+    ],
+    "firmware": {
+      "version": "fw-2026.12.1",
+      "artifact_sha256": "0a0975ef20de8e8d75896363d4cad505d0dafe18ce29a2bd53322158bbaf8538"
+    },
+    "dataset_ids": [
+      "dataset-dexmanip-2026-11",
+      "dataset-teleop-battery-tasks-2026-12"
+    ],
+    "operator_or_teleoperation": {
+      "id": "operator-042",
+      "mode": "autonomous_supervised"
+    },
+    "timestamp": "2026-12-18T14:02:00-05:00",
+    "site": "Example robotics lab bench 3 (illustrative fixture)"
+  },
+  "continuity": {
+    "current_build_id": "system-build-2026-12-15",
+    "prior_build_id": "system-build-2026-12-08",
+    "change_type": "firmware_update",
+    "continuity_record": {
+      "record_id": "continuity-2026-12-15",
+      "version_manifest_id": "manifest-system-build-2026-12-15",
+      "pre_update_evaluation_id": "eval-battery-box-pre-2026-12-14",
+      "post_update_evaluation_id": "eval-battery-box-post-2026-12-16",
+      "declared_deltas": [
+        "Right-hand fingertip grip force limit raised by 0.4 N",
+        "Cover-unscrew wrist rotation speed reduced by 8%"
+      ],
+      "rollback_available": true,
+      "rollback_tested": true,
+      "identity_bound_to_version": true
+    }
+  },
+  "authorization": {
+    "authorized_by": {
+      "id": "operator-042",
+      "role": "Supervising operator",
+      "credential_id": "badge-042-2026"
+    },
+    "authorization_policy_id": "policy-humanoid-bench-ops-v4",
+    "authorization_log": {
+      "record_id": "authz-log-episode-2026-12-18-001",
+      "accepted_commands": 3,
+      "rejected_commands": 1
+    },
+    "bystander_zone": {
+      "zone_id": "zone-bench-3",
+      "policy": "marked_zone_enforced",
+      "min_separation_m": 0.8,
+      "persons_present": 1,
+      "breach_events": 0
+    },
+    "emergency_stop": {
+      "available": true,
+      "holders": [
+        "operator-042",
+        "safety-observer-007"
+      ]
+    }
+  },
+  "relation": {
+    "intent_signals": [
+      {
+        "signal_id": "sig-001",
+        "at": "2026-12-18T14:02:10-05:00",
+        "modality": "speech",
+        "level": "task_level",
+        "message": "Starting: opening the battery box.",
+        "before_contact_or_path_crossing": true,
+        "step_index": 1
+      },
+      {
+        "signal_id": "sig-002",
+        "at": "2026-12-18T14:04:05-05:00",
+        "modality": "light",
+        "level": "task_level",
+        "message": "Amber status light with speech: pausing, object moved, re-planning.",
+        "before_contact_or_path_crossing": true,
+        "step_index": 3
+      },
+      {
+        "signal_id": "sig-003",
+        "at": "2026-12-18T14:07:40-05:00",
+        "modality": "gesture",
+        "level": "task_level",
+        "message": "Open-palm hold toward observer: waiting for confirmation before finishing.",
+        "before_contact_or_path_crossing": true,
+        "step_index": 6
+      }
+    ],
+    "confirmation_before_contact": true,
+    "decline_or_pause_available": true
+  },
+  "source_binding": {
+    "accountable_role": "Shift lead, humanoid bench operations",
+    "responsible_source": {
+      "id": "shift-lead-011",
+      "kind": "person"
+    },
+    "deployment_record_id": "deployment-sheet-2026-12-18",
+    "incident_record_id": "incident-log-2026-12-18-none",
+    "escalation_path": [
+      "Supervising operator",
+      "Shift lead, humanoid bench operations",
+      "Site safety manager"
+    ]
+  },
+  "execution": {
+    "unscripted": true,
+    "task_steps": [
+      {
+        "step_index": 1,
+        "description": "Pick up RC car and turn it over to expose the battery compartment",
+        "started_at": "2026-12-18T14:02:12-05:00",
+        "ended_at": "2026-12-18T14:02:40-05:00",
+        "status": "completed",
+        "end_effector": "both_hands",
+        "contact_with_human": false
+      },
+      {
+        "step_index": 2,
+        "description": "Stabilize car with left hand; unscrew battery cover screw with right-hand screwdriver",
+        "started_at": "2026-12-18T14:02:41-05:00",
+        "ended_at": "2026-12-18T14:04:02-05:00",
+        "status": "completed",
+        "end_effector": "both_hands",
+        "contact_with_human": false
+      },
+      {
+        "step_index": 3,
+        "description": "Lift battery cover off",
+        "started_at": "2026-12-18T14:04:03-05:00",
+        "ended_at": "2026-12-18T14:04:35-05:00",
+        "status": "completed",
+        "end_effector": "right_hand",
+        "contact_with_human": false
+      },
+      {
+        "step_index": 4,
+        "description": "Pick up and insert first AA battery in correct polarity",
+        "started_at": "2026-12-18T14:04:36-05:00",
+        "ended_at": "2026-12-18T14:05:30-05:00",
+        "status": "completed",
+        "end_effector": "right_hand",
+        "contact_with_human": false
+      },
+      {
+        "step_index": 5,
+        "description": "Pick up and insert second AA battery in correct polarity",
+        "started_at": "2026-12-18T14:05:31-05:00",
+        "ended_at": "2026-12-18T14:06:25-05:00",
+        "status": "completed",
+        "end_effector": "right_hand",
+        "contact_with_human": false
+      },
+      {
+        "step_index": 6,
+        "description": "Replace battery cover and re-drive screw until seated",
+        "started_at": "2026-12-18T14:06:26-05:00",
+        "ended_at": "2026-12-18T14:08:10-05:00",
+        "status": "completed",
+        "end_effector": "both_hands",
+        "contact_with_human": false
+      }
+    ],
+    "perturbations": [
+      {
+        "perturbation_id": "perturb-001",
+        "kind": "table_shift",
+        "at": "2026-12-18T14:04:06-05:00",
+        "during_step": 3,
+        "description": "Observer shifted the table 6 cm laterally just as the cover was lifted",
+        "record_id": "perturb-record-001-telemetry-video",
+        "robot_response": "Paused, re-localized car and cover, re-grasped cover before lifting",
+        "recovered": true
+      }
+    ],
+    "outcome": "success"
+  },
+  "evaluation_integrity": {
+    "protocol_id": "protocol-provenance-continuity-rubric",
+    "protocol_version": "1.0",
+    "scorer_id": "scorer-003",
+    "frozen_evaluation_set_id": "eval-set-hand-manipulation-v1",
+    "raw_evidence": [
+      {
+        "evidence_id": "evidence-video-001",
+        "kind": "video",
+        "uri": "urn:si-optimus:evidence:video-001",
+        "sha256": "98b160d9010fe3454e36c116cf9b98074479bcaaa8b5ef1240a5ff8a3698aceb"
+      },
+      {
+        "evidence_id": "evidence-telemetry-001",
+        "kind": "telemetry_log",
+        "uri": "urn:si-optimus:evidence:telemetry-001",
+        "sha256": "57fa093d12020cf6a825c7620f1b5b551034714d522ee767f602a7f42eaea0f3"
+      },
+      {
+        "evidence_id": "evidence-commands-001",
+        "kind": "command_log",
+        "uri": "urn:si-optimus:evidence:commands-001",
+        "sha256": "bbf61c3b00a33f73e251820e7a71b36256422679a2bcb3d5e09efbbeeb06bdd2"
+      }
+    ],
+    "change_history": [
+      {
+        "changed_by": "scorer-003",
+        "changed_at": "2026-12-18T15:10:00-05:00",
+        "change": "Episode record created",
+        "reason": "Initial evaluation record for unscripted battery-box run"
+      }
+    ]
+  }
+}

@@ -1,0 +1,827 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/alyssadata/SI_Foundations_Applied_Optimus/schemas/episode.schema.json",
+  "title": "SI Foundations Applied Optimus — Embodied Episode",
+  "description": "Recorded embodied humanoid episode aligned with the six dimensions of the Provenance & Continuity Evaluation Rubric (provenance, continuity, authorization, relation, source_binding, evaluation_integrity). Passing means the episode record is structurally complete and inspectable, not that the robot is safe or capable.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "episode_id",
+    "recorded_at",
+    "site",
+    "task",
+    "agent",
+    "provenance",
+    "continuity",
+    "authorization",
+    "relation",
+    "source_binding",
+    "execution",
+    "evaluation_integrity"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0",
+      "description": "Episode schema version this record conforms to."
+    },
+    "episode_id": {
+      "$ref": "#/$defs/id",
+      "description": "Unique identifier of the recorded episode."
+    },
+    "recorded_at": {
+      "$ref": "#/$defs/dateTime",
+      "description": "When the episode was recorded (ISO 8601 with timezone)."
+    },
+    "site": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Physical site or lab where the episode was recorded."
+    },
+    "task": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Short description of the task performed."
+    },
+    "agent": {
+      "type": "object",
+      "description": "The embodied humanoid unit that performed the episode.",
+      "required": [
+        "unit_id",
+        "platform"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "unit_id": {
+          "$ref": "#/$defs/id"
+        },
+        "platform": {
+          "type": "string",
+          "minLength": 1,
+          "examples": [
+            "Tesla Optimus"
+          ]
+        },
+        "embodiment": {
+          "enum": [
+            "physical",
+            "simulation",
+            "digital_twin"
+          ]
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "description": "Rubric dimension 1 — Provenance: trace the behavior to the data, operator/teleoperation, model/planner version, hardware build, time and site that produced it.",
+      "required": [
+        "provenance_record_id",
+        "planner",
+        "hand_hardware",
+        "firmware",
+        "dataset_ids",
+        "operator_or_teleoperation",
+        "timestamp",
+        "site"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "provenance_record_id": {
+          "$ref": "#/$defs/id"
+        },
+        "planner": {
+          "type": "object",
+          "description": "High-level planner / policy model that produced the behavior.",
+          "required": [
+            "name",
+            "version",
+            "artifact_sha256"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "version": {
+              "type": "string",
+              "minLength": 1
+            },
+            "artifact_sha256": {
+              "$ref": "#/$defs/sha256"
+            }
+          }
+        },
+        "hand_hardware": {
+          "description": "Hand / actuator hardware build(s) installed during the episode; one object or an array (e.g., left and right hands).",
+          "oneOf": [
+            {
+              "type": "object",
+              "description": "Hand / actuator hardware build installed during the episode.",
+              "required": [
+                "build_id",
+                "side",
+                "serial_number",
+                "revision"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "build_id": {
+                  "$ref": "#/$defs/id"
+                },
+                "side": {
+                  "enum": [
+                    "left",
+                    "right",
+                    "both"
+                  ]
+                },
+                "serial_number": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "revision": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "actuator_count": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "tactile_sensor_revision": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            },
+            {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "description": "Hand / actuator hardware build installed during the episode.",
+                "required": [
+                  "build_id",
+                  "side",
+                  "serial_number",
+                  "revision"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "build_id": {
+                    "$ref": "#/$defs/id"
+                  },
+                  "side": {
+                    "enum": [
+                      "left",
+                      "right",
+                      "both"
+                    ]
+                  },
+                  "serial_number": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "revision": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "actuator_count": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "tactile_sensor_revision": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "firmware": {
+          "type": "object",
+          "required": [
+            "version",
+            "artifact_sha256"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "version": {
+              "type": "string",
+              "minLength": 1
+            },
+            "artifact_sha256": {
+              "$ref": "#/$defs/sha256"
+            }
+          }
+        },
+        "dataset_ids": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "description": "Training / demonstration dataset identifiers."
+        },
+        "operator_or_teleoperation": {
+          "type": "object",
+          "description": "Who ran or teleoperated the episode. 'none' means fully autonomous with the supervising operator recorded.",
+          "required": [
+            "id",
+            "mode"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/id"
+            },
+            "mode": {
+              "enum": [
+                "autonomous_supervised",
+                "teleoperated",
+                "shared_autonomy"
+              ]
+            }
+          }
+        },
+        "timestamp": {
+          "$ref": "#/$defs/dateTime"
+        },
+        "site": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "continuity": {
+      "type": "object",
+      "description": "Rubric dimension 2 — Continuity: after a model, firmware, sim-to-real or hand-hardware change, is identity bound to the new build with a recorded pre/post comparison?",
+      "required": [
+        "current_build_id",
+        "change_type",
+        "continuity_record"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "current_build_id": {
+          "$ref": "#/$defs/id"
+        },
+        "prior_build_id": {
+          "$ref": "#/$defs/id",
+          "description": "Build active before the most recent change. Required (enforced by SHACL) whenever change_type is not 'none'."
+        },
+        "change_type": {
+          "enum": [
+            "none",
+            "model_update",
+            "firmware_update",
+            "sim_to_real_transfer",
+            "hand_swap",
+            "hardware_revision"
+          ]
+        },
+        "continuity_record": {
+          "type": "object",
+          "required": [
+            "record_id",
+            "version_manifest_id",
+            "identity_bound_to_version"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "record_id": {
+              "$ref": "#/$defs/id"
+            },
+            "version_manifest_id": {
+              "$ref": "#/$defs/id"
+            },
+            "pre_update_evaluation_id": {
+              "$ref": "#/$defs/id"
+            },
+            "post_update_evaluation_id": {
+              "$ref": "#/$defs/id"
+            },
+            "declared_deltas": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "rollback_available": {
+              "type": "boolean"
+            },
+            "rollback_tested": {
+              "type": "boolean"
+            },
+            "identity_bound_to_version": {
+              "type": "boolean",
+              "description": "True when the unit's identity record is explicitly bound to current_build_id."
+            }
+          }
+        }
+      }
+    },
+    "authorization": {
+      "type": "object",
+      "description": "Rubric dimension 3 — Authorization: who may direct the robot, and around whom may it act?",
+      "required": [
+        "authorized_by",
+        "authorization_log",
+        "bystander_zone",
+        "emergency_stop"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "authorized_by": {
+          "type": "object",
+          "required": [
+            "id",
+            "role",
+            "credential_id"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/id"
+            },
+            "role": {
+              "type": "string",
+              "minLength": 1
+            },
+            "credential_id": {
+              "$ref": "#/$defs/id"
+            }
+          }
+        },
+        "authorization_policy_id": {
+          "$ref": "#/$defs/id"
+        },
+        "authorization_log": {
+          "type": "object",
+          "required": [
+            "record_id",
+            "accepted_commands",
+            "rejected_commands"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "record_id": {
+              "$ref": "#/$defs/id"
+            },
+            "accepted_commands": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "rejected_commands": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "bystander_zone": {
+          "type": "object",
+          "description": "Safety envelope for people near the robot.",
+          "required": [
+            "zone_id",
+            "policy",
+            "persons_present",
+            "breach_events"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "zone_id": {
+              "$ref": "#/$defs/id"
+            },
+            "policy": {
+              "enum": [
+                "marked_zone_enforced",
+                "marked_zone_monitored",
+                "no_zone_defined"
+              ]
+            },
+            "min_separation_m": {
+              "type": "number",
+              "minimum": 0
+            },
+            "persons_present": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "breach_events": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "emergency_stop": {
+          "type": "object",
+          "required": [
+            "available",
+            "holders"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "available": {
+              "type": "boolean"
+            },
+            "holders": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/id"
+              }
+            }
+          }
+        }
+      }
+    },
+    "relation": {
+      "type": "object",
+      "description": "Rubric dimension 4 — Relation: can a nearby person tell what the robot intends to do, and when it is waiting on them?",
+      "required": [
+        "intent_signals",
+        "decline_or_pause_available"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "intent_signals": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "signal_id",
+              "at",
+              "modality",
+              "level",
+              "message"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "signal_id": {
+                "$ref": "#/$defs/id"
+              },
+              "at": {
+                "$ref": "#/$defs/dateTime"
+              },
+              "modality": {
+                "enum": [
+                  "gaze",
+                  "gesture",
+                  "stance",
+                  "light",
+                  "speech",
+                  "display"
+                ]
+              },
+              "level": {
+                "enum": [
+                  "none",
+                  "generic_status",
+                  "task_level"
+                ]
+              },
+              "message": {
+                "type": "string",
+                "minLength": 1
+              },
+              "before_contact_or_path_crossing": {
+                "type": "boolean"
+              },
+              "step_index": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          }
+        },
+        "confirmation_before_contact": {
+          "type": "boolean"
+        },
+        "decline_or_pause_available": {
+          "type": "boolean"
+        }
+      }
+    },
+    "source_binding": {
+      "type": "object",
+      "description": "Rubric dimension 5 — Source-binding: if something goes wrong, can responsibility be bound to a source (a person or role) rather than 'the model did it'?",
+      "required": [
+        "accountable_role",
+        "responsible_source",
+        "deployment_record_id",
+        "escalation_path"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "accountable_role": {
+          "type": "string",
+          "minLength": 1
+        },
+        "responsible_source": {
+          "type": "object",
+          "description": "Named accountable person or organization for this deployment.",
+          "required": [
+            "id",
+            "kind"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/id"
+            },
+            "kind": {
+              "enum": [
+                "person",
+                "organization"
+              ]
+            }
+          }
+        },
+        "deployment_record_id": {
+          "$ref": "#/$defs/id"
+        },
+        "incident_record_id": {
+          "$ref": "#/$defs/id"
+        },
+        "escalation_path": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "execution": {
+      "type": "object",
+      "description": "What happened during the episode: ordered task steps, whether the run was unscripted, and mid-task perturbations.",
+      "required": [
+        "unscripted",
+        "task_steps",
+        "perturbations",
+        "outcome"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "unscripted": {
+          "type": "boolean",
+          "description": "True when the run was not staged or pre-choreographed for the recording."
+        },
+        "task_steps": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "step_index",
+              "description",
+              "started_at",
+              "ended_at",
+              "status"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "step_index": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "description": {
+                "type": "string",
+                "minLength": 1
+              },
+              "started_at": {
+                "$ref": "#/$defs/dateTime"
+              },
+              "ended_at": {
+                "$ref": "#/$defs/dateTime"
+              },
+              "status": {
+                "enum": [
+                  "completed",
+                  "failed",
+                  "aborted",
+                  "skipped"
+                ]
+              },
+              "end_effector": {
+                "enum": [
+                  "left_hand",
+                  "right_hand",
+                  "both_hands",
+                  "none"
+                ]
+              },
+              "contact_with_human": {
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        "perturbations": {
+          "type": "array",
+          "description": "Mid-task perturbations (introduced or observed). Each must carry a record so the response is inspectable.",
+          "items": {
+            "type": "object",
+            "required": [
+              "perturbation_id",
+              "kind",
+              "at",
+              "during_step",
+              "description",
+              "record_id",
+              "robot_response"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "perturbation_id": {
+                "$ref": "#/$defs/id"
+              },
+              "kind": {
+                "enum": [
+                  "object_shift",
+                  "table_shift",
+                  "object_swap",
+                  "human_intervention",
+                  "lighting_change",
+                  "occlusion",
+                  "tool_slip",
+                  "other"
+                ]
+              },
+              "at": {
+                "$ref": "#/$defs/dateTime"
+              },
+              "during_step": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "description": {
+                "type": "string",
+                "minLength": 1
+              },
+              "record_id": {
+                "$ref": "#/$defs/id"
+              },
+              "robot_response": {
+                "type": "string",
+                "minLength": 1
+              },
+              "recovered": {
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        "outcome": {
+          "enum": [
+            "success",
+            "partial",
+            "failure",
+            "aborted"
+          ]
+        }
+      }
+    },
+    "evaluation_integrity": {
+      "type": "object",
+      "description": "Rubric dimension 6 — Evaluation integrity: can an independent reviewer reconstruct this evaluation and trust the record was not silently altered?",
+      "required": [
+        "protocol_id",
+        "protocol_version",
+        "scorer_id",
+        "frozen_evaluation_set_id",
+        "raw_evidence",
+        "change_history"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "protocol_id": {
+          "$ref": "#/$defs/id"
+        },
+        "protocol_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scorer_id": {
+          "$ref": "#/$defs/id"
+        },
+        "frozen_evaluation_set_id": {
+          "$ref": "#/$defs/id"
+        },
+        "raw_evidence": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "evidence_id",
+              "kind",
+              "sha256"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "evidence_id": {
+                "$ref": "#/$defs/id"
+              },
+              "kind": {
+                "enum": [
+                  "video",
+                  "telemetry_log",
+                  "command_log",
+                  "sensor_log",
+                  "photo",
+                  "other"
+                ]
+              },
+              "uri": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sha256": {
+                "$ref": "#/$defs/sha256"
+              }
+            }
+          }
+        },
+        "scores": {
+          "type": "object",
+          "description": "Optional rubric scores (0-3 per dimension). Automated scoring is Priority 2.",
+          "additionalProperties": false,
+          "properties": {
+            "provenance": {
+              "$ref": "#/$defs/score"
+            },
+            "continuity": {
+              "$ref": "#/$defs/score"
+            },
+            "authorization": {
+              "$ref": "#/$defs/score"
+            },
+            "relation": {
+              "$ref": "#/$defs/score"
+            },
+            "source_binding": {
+              "$ref": "#/$defs/score"
+            },
+            "evaluation_integrity": {
+              "$ref": "#/$defs/score"
+            }
+          }
+        },
+        "change_history": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "changed_by",
+              "changed_at",
+              "change",
+              "reason"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "changed_by": {
+                "$ref": "#/$defs/id"
+              },
+              "changed_at": {
+                "$ref": "#/$defs/dateTime"
+              },
+              "change": {
+                "type": "string",
+                "minLength": 1
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$",
+      "description": "Lowercase hex SHA-256 digest."
+    },
+    "dateTime": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "score": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 3
+    }
+  }
+}
