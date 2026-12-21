@@ -1,0 +1,72 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[test]"
+
+      - name: Run pytest
+        run: python -m pytest -q
+
+      - name: CLI smoke checks - validator
+        run: |
+          set -u
+          expect() {
+            local expected="$1"; shift
+            set +e
+            "$@"
+            local code=$?
+            set -e
+            if [ "$code" -ne "$expected" ]; then
+              echo "::error::Expected exit $expected, got $code: $*"
+              exit 1
+            fi
+            echo "OK (exit $code): $*"
+          }
+          expect 0 si-optimus-validate examples/passing_hand_manipulation_episode.json
+          expect 0 si-optimus-validate examples/hand_swap_continuity_episode.json
+          expect 1 si-optimus-validate examples/failing_missing_provenance_episode.json
+
+      - name: CLI smoke checks - scorer and receipts
+        run: |
+          set -u
+          expect() {
+            local expected="$1"; shift
+            set +e
+            "$@" > /dev/null
+            local code=$?
+            set -e
+            if [ "$code" -ne "$expected" ]; then
+              echo "::error::Expected exit $expected, got $code: $*"
+              exit 1
+            fi
+            echo "OK (exit $code): $*"
+          }
+          WORK="$(mktemp -d)"
+          for ep in passing_hand_manipulation_episode hand_swap_continuity_episode failing_missing_provenance_episode; do
+            expect 0 si-optimus-score "examples/$ep.json" --format json --json-out "$WORK/$ep.scorecard.json" --receipt-out "$WORK/$ep.receipt.json" --log "$WORK/receipts.log"
+            python -c "import json,sys; d=json.load(open(sys.argv[1])); print(sys.argv[1], 'total', d['total'], '/', d['max_total'])" "$WORK/$ep.scorecard.json"
+            expect 0 si-optimus-receipt verify "$WORK/$ep.receipt.json" --episode "examples/$ep.json" --scorecard "$WORK/$ep.scorecard.json" --log "$WORK/receipts.log"
+            cp "examples/$ep.json" "$WORK/$ep.tampered.json"
+            printf ' ' >> "$WORK/$ep.tampered.json"
+            expect 1 si-optimus-receipt verify "$WORK/$ep.receipt.json" --episode "$WORK/$ep.tampered.json" --scorecard "$WORK/$ep.scorecard.json"
+          done
+          test "$(wc -l < "$WORK/receipts.log")" -eq 3

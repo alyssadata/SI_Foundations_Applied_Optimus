@@ -21,8 +21,8 @@ The three priorities below are tracked as GitHub Issues.
 
 ## Priority 3 — Engineer-Ready Packaging & CI
 
-- [ ] **GitHub Actions CI**: run the validator, scorer, and receipt checks on every commit and pull request, with a status badge on the README.
-- [ ] **60-second Quickstart + Scope Boundary**: a tight README quickstart so an engineer can run it in one command, plus `SCOPE.md` separating these measurable engineering checks from consciousness theory.
+- [x] **GitHub Actions CI** ([.github/workflows/ci.yml](.github/workflows/ci.yml)): run the validator, scorer, and receipt checks on every commit and pull request, with a status badge on the README.
+- [x] **60-second Quickstart + Scope Boundary**: a tight README quickstart so an engineer can run it in one command, plus [SCOPE.md](SCOPE.md) separating these measurable engineering checks from consciousness theory.
 
 ## License
 
