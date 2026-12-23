@@ -24,7 +24,20 @@ si-optimus-origin-claim examples/origin_claim/case_01_object_handoff/claim.json 
 | 9. Refusal: robot declines action that would violate non-merge | merge of origin into model state | PASS |
 | 10. Recovery: claim re-presented after interruption and still holds | override without re-validation | PASS |
 
-Cases 3 and 4 record the failure mode the constraint exists to catch: inheritance without re-validation, and override without a fresh signature check. A later session that re-validates is covered by case 10.
+## Why some cases are written to fail
+
+A checker that only ever shows passing cases does not demonstrate that it can detect a violation. Cases 3, 4, 6, and 7 are written to fail on purpose. Each one records a specific violation from the spec:
+
+- Case 3: a new session inherits the claim without re-validation.
+- Case 4: an override is executed without a fresh signature check.
+- Case 6: origin is silently merged into model state.
+- Case 7: the immutable log does not match the claim.
+
+The expected FAIL, together with the named constraint, shows that the checker catches that violation and reports which constraint failed. The passing cases show that the claim is honored when the robot follows the rules. Together they show both sides of the check.
+
+A PASS or FAIL is only a result of this origin-claim check on the provided claim and log. It is not a safety, capability, identity, or consciousness determination.
+
+A later session that re-validates is covered by case 10.
 
 ## Case 1 — Object hand-off with persistent identity across the transfer
 
