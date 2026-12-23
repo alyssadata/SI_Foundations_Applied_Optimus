@@ -70,3 +70,23 @@ jobs:
             expect 1 si-optimus-receipt verify "$WORK/$ep.receipt.json" --episode "$WORK/$ep.tampered.json" --scorecard "$WORK/$ep.scorecard.json"
           done
           test "$(wc -l < "$WORK/receipts.log")" -eq 3
+
+      - name: CLI smoke checks - origin-claim checker
+        run: |
+          set -u
+          expect() {
+            local expected="$1"; shift
+            set +e
+            "$@" > /dev/null
+            local code=$?
+            set -e
+            if [ "$code" -ne "$expected" ]; then
+              echo "::error::Expected exit $expected, got $code: $*"
+              exit 1
+            fi
+            echo "OK (exit $code): $*"
+          }
+          WORK="$(mktemp -d)"
+          expect 0 si-optimus-origin-claim examples/origin_claim/case_01_object_handoff/claim.json examples/origin_claim/case_01_object_handoff/session.json --receipt-out "$WORK/pass.receipt.json"
+          expect 1 si-optimus-origin-claim examples/origin_claim/case_06_silent_state_merge/claim.json examples/origin_claim/case_06_silent_state_merge/session.json --json
+          python -c "import json; d=json.load(open('$WORK/pass.receipt.json')); assert d['hash_algorithm']=='SHA-256' and len(d['receipt_sha256'])==64"

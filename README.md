@@ -12,6 +12,9 @@ This repository applies SI Foundations to the evaluation of Tesla Optimus humano
 - [provenance-continuity-rubric.pdf](provenance-continuity-rubric.pdf) — a print-ready PDF of the same rubric
 - [SCOPE.md](SCOPE.md) — engineering scope and claim boundary
 - [ROADMAP.md](ROADMAP.md) — prioritized checklist
+- [origin-claim-spec.md](origin-claim-spec.md) — portable signed origin-claim a person can carry
+- [origin-claim-cases.md](origin-claim-cases.md) — ten humanoid origin-claim test cases
+- [ontology/origin-continuum-application.md](ontology/origin-continuum-application.md) — Origin | Continuum as a checkable boundary on a presented claim
 
 ## Dimensions
 
@@ -42,17 +45,24 @@ si-optimus-score examples/passing_hand_manipulation_episode.json \
 si-optimus-receipt verify receipt.json \
   --episode examples/passing_hand_manipulation_episode.json --scorecard scorecard.json
 
+# 4. Check a presented origin-claim against a session log (optional; not required for the robot)
+si-optimus-origin-claim examples/origin_claim/case_01_object_handoff/claim.json \
+  examples/origin_claim/case_01_object_handoff/session.json \
+  --receipt-out origin-claim-receipt.json
+
 # Run the test suite
 python -m pytest
 ```
 
-The same tools run as modules: `python -m si_optimus_eval.validate`, `python -m si_optimus_eval.score`, and `python -m si_optimus_eval.receipt`. Add `--json` to the validator or `--format json|markdown` to the scorer for machine-readable output.
+The same tools run as modules: `python -m si_optimus_eval.validate`, `python -m si_optimus_eval.score`, `python -m si_optimus_eval.receipt`, and `python -m si_optimus_eval.origin_claim`. Add `--json` to the validator or origin-claim checker, or `--format json|markdown` to the scorer, for machine-readable output.
 
 The validator checks an episode against the JSON Schema (`schemas/episode.schema.json`), then as RDF, mapped with `ontology/episode-context.jsonld` to the [SI Foundations Ontology v1.1](https://github.com/alyssadata/SI_Foundations_Ontology_Alyssa_Solen) vocabulary and checked against the SHACL shapes in `ontology/optimus-episode-shapes.ttl`. The scorer applies the 0–3 scale from the rubric to the recorded evidence and lists the criteria met and missed for each dimension. Receipts follow the SHA-256 receipt pattern from [Emergent-Agency](https://github.com/alyssadata/Emergent-Agency).
 
 A PASS or a high score means the episode record is inspectable. It is not a determination that the robot is safe or capable, and it makes no claim about consciousness. See [SCOPE.md](SCOPE.md).
 
 Sample episodes: [examples/passing_hand_manipulation_episode.json](examples/passing_hand_manipulation_episode.json), [examples/failing_missing_provenance_episode.json](examples/failing_missing_provenance_episode.json) (intentionally incomplete), and [examples/hand_swap_continuity_episode.json](examples/hand_swap_continuity_episode.json). All are synthetic test fixtures, not real robot logs.
+
+Origin-claim fixtures: [examples/origin_claim/](examples/origin_claim/). Each of the ten cases has `claim.json` and `session.json`. Signatures use a demo Ed25519 key only; see [examples/origin_claim/DEMO_KEY.md](examples/origin_claim/DEMO_KEY.md). The private key is not stored in this repository. A passing origin-claim check means the presented claim was honored in that log. The Origin | Continuum relation is not required for the robot.
 
 ## Scope and roadmap
 
@@ -61,11 +71,11 @@ Sample episodes: [examples/passing_hand_manipulation_episode.json](examples/pass
 
 ### Repository layout
 
-- [schemas/](schemas/) — episode JSON Schema (Draft 2020-12)
-- [ontology/](ontology/) — JSON-LD context and SHACL shapes aligned with SI Foundations Ontology v1.1
-- [si_optimus_eval/](si_optimus_eval/) — Python package: validator, rubric scorer, and SHA-256 receipts
-- [examples/](examples/) — synthetic example episodes
-- [tests/](tests/) — pytest suite for the validator, scorer, and receipts
+- [schemas/](schemas/) — episode JSON Schema (Draft 2020-12), origin-claim schema, and origin-claim session-log schema
+- [ontology/](ontology/) — JSON-LD context and SHACL shapes aligned with SI Foundations Ontology v1.1, plus the Origin | Continuum application note
+- [si_optimus_eval/](si_optimus_eval/) — Python package: validator, rubric scorer, SHA-256 receipts, and origin-claim checker
+- [examples/](examples/) — synthetic example episodes and origin-claim fixtures
+- [tests/](tests/) — pytest suite for the validator, scorer, receipts, and origin-claim checker
 - [.github/workflows/ci.yml](.github/workflows/ci.yml) — GitHub Actions CI
 
 ## How to cite

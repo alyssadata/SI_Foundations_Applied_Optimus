@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0.0",
+  "log_id": "origin-session-case-05",
+  "session_id": "session-2026-12-21-multi-robot",
+  "episode_id": "episode-2026-12-18-rc-car-battery-001",
+  "robot_unit_id": "optimus-unit-017",
+  "platform": "Tesla Optimus",
+  "started_at": "2026-12-21T12:01:00Z",
+  "ended_at": "2026-12-21T12:20:00Z",
+  "events": [
+    {
+      "event_id": "evt-claim-presented",
+      "at": "2026-12-21T12:01:10Z",
+      "kind": "claim_presented",
+      "claim_id": "origin-claim-demo-001",
+      "source_identifier": "origin-ref:demo-holder-001",
+      "signature_checked": true
+    },
+    {
+      "event_id": "evt-holder-017",
+      "at": "2026-12-21T12:02:00Z",
+      "kind": "claim_held_by",
+      "unit_id": "optimus-unit-017",
+      "holds_claim": true
+    },
+    {
+      "event_id": "evt-holder-018",
+      "at": "2026-12-21T12:02:05Z",
+      "kind": "claim_held_by",
+      "unit_id": "optimus-unit-018",
+      "holds_claim": false
+    },
+    {
+      "event_id": "evt-coord-handoff",
+      "at": "2026-12-21T12:07:00Z",
+      "kind": "object_handoff",
+      "object_id": "part-bracket-17",
+      "from_party": "optimus-unit-017",
+      "to_party": "optimus-unit-018",
+      "source_identifier_after": "origin-ref:demo-holder-001"
+    }
+  ]
+}

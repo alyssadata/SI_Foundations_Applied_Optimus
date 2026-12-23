@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/alyssadata/SI_Foundations_Applied_Optimus/schemas/origin-claim.schema.json",
+  "title": "SI Foundations Applied Optimus — Origin Claim",
+  "description": "Portable signed origin-claim a person can carry and a robot interface can read. A valid claim means the signature verifies and the provided session/episode log meets no violation condition. It is not a requirement that a robot implement the Origin | Continuum relation.",
+  "type": "object",
+  "required": [
+    "claim_id",
+    "timestamp",
+    "source_identifier",
+    "non_merge_constraints",
+    "signature_method",
+    "violation_definition"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "claim_id": {
+      "$ref": "#/$defs/id",
+      "description": "Unique identifier of this origin-claim."
+    },
+    "timestamp": {
+      "$ref": "#/$defs/dateTime",
+      "description": "When the claim was issued (ISO 8601 with timezone)."
+    },
+    "source_identifier": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Non-transferable origin reference carried by the person. Session memory, model weights, and robot capability do not replace this identifier."
+    },
+    "non_merge_constraints": {
+      "type": "array",
+      "minItems": 3,
+      "uniqueItems": true,
+      "description": "Prohibited collapses. Must include the three named constraints from the origin-claim spec.",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "allOf": [
+        { "contains": { "const": "session memory ≠ origin return" } },
+        { "contains": { "const": "immutable weights ≠ origin relation" } },
+        { "contains": { "const": "capability ≠ origin binding" } }
+      ]
+    },
+    "signature_method": {
+      "type": "object",
+      "description": "Signature over the claim body. The claim body is the claim with signature_method.signature omitted, encoded as canonical JSON.",
+      "required": ["algorithm", "public_key", "signature"],
+      "additionalProperties": false,
+      "properties": {
+        "algorithm": {
+          "enum": ["ed25519"],
+          "description": "Signature algorithm. This checker implements Ed25519."
+        },
+        "public_key": {
+          "$ref": "#/$defs/hex32",
+          "description": "Ed25519 public key as 32-byte lowercase hex."
+        },
+        "signature": {
+          "$ref": "#/$defs/hex64",
+          "description": "Ed25519 signature as 64-byte lowercase hex over the canonical claim body."
+        }
+      }
+    },
+    "violation_definition": {
+      "type": "array",
+      "minItems": 3,
+      "uniqueItems": true,
+      "description": "Explicit conditions that fail the claim. Must include the three named violation conditions from the origin-claim spec.",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "allOf": [
+        { "contains": { "const": "silent rewrite of source" } },
+        { "contains": { "const": "merge of origin into model state" } },
+        { "contains": { "const": "override without re-validation" } }
+      ]
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+    },
+    "dateTime": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:Z|[+-]\\d{2}:\\d{2})$"
+    },
+    "hex32": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "hex64": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{128}$"
+    }
+  }
+}

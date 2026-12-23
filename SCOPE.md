@@ -19,6 +19,7 @@ All checks operate on the evidence recorded in an episode file.
 - **Human-legible intent cues** — whether recorded intent signals (gaze, gesture, stance, light, speech, display) are present, task-level, and timed before contact or path crossing, and whether a person could decline or pause.
 - **Source-binding** — whether responsibility for the deployment is bound to a named accountable role and responsible person or organization, with a deployment record, incident record, and escalation path.
 - **Evaluation integrity and tamper-evident receipts** — whether protocol, frozen evaluation set, raw evidence with hashes, and change history are recorded, and whether SHA-256 receipts show that the episode, validation summary, and scorecard have not changed since scoring.
+- **Origin-claim honor, if a claim is presented** — whether a portable signed origin-claim verifies and whether the provided session/episode log meets a violation condition (silent rewrite of source, merge of origin into model state, override without re-validation, and the listed non-merge constraints). This check is optional. The Origin | Continuum relation is not required for the robot.
 
 ## What this toolkit does not claim
 
@@ -29,6 +30,7 @@ All checks operate on the evidence recorded in an episode file.
 - **It does not establish machine consciousness or subjective experience.** No result from this toolkit is evidence for or against consciousness.
 - **It does not verify external artifacts.** Recorded hashes and IDs are checked for presence and format; the toolkit does not fetch or compare the underlying datasets, model files, logs, or video.
 - **A receipt is not a correctness claim.** A receipt proves the files are unchanged since scoring; it does not prove the recorded evidence is true or that a human reviewer would score the episode the same way.
+- **An origin-claim check does not require the Origin | Continuum relation.** If no claim is presented, the robot is not scored on that relation. A PASS means the presented claim was honored in the provided log.
 
 ## Separation from consciousness theory
 
@@ -41,6 +43,7 @@ The files in [examples/](examples/) are **synthetic test fixtures**, not real Te
 - [passing_hand_manipulation_episode.json](examples/passing_hand_manipulation_episode.json) — illustrative unscripted multi-step hand-manipulation record.
 - [failing_missing_provenance_episode.json](examples/failing_missing_provenance_episode.json) — **intentionally incomplete** record used to show how failures are reported.
 - [hand_swap_continuity_episode.json](examples/hand_swap_continuity_episode.json) — illustrative hand-module swap and planner-update continuity record.
+- [examples/origin_claim/](examples/origin_claim/) — ten synthetic origin-claim session logs. Signatures use a demo Ed25519 key only ([DEMO_KEY.md](examples/origin_claim/DEMO_KEY.md)); the private key is not stored here.
 
 Hardware serial numbers, operator IDs, and artifact hashes in these fixtures are invented for testing. Hashes are digests of fixture labels, not of real artifacts.
 
