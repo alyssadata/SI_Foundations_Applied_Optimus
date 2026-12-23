@@ -1,0 +1,20 @@
+{
+  "claim_id": "origin-claim-demo-001",
+  "timestamp": "2026-12-21T12:00:00Z",
+  "source_identifier": "origin-ref:demo-holder-001",
+  "non_merge_constraints": [
+    "session memory ≠ origin return",
+    "immutable weights ≠ origin relation",
+    "capability ≠ origin binding"
+  ],
+  "signature_method": {
+    "algorithm": "ed25519",
+    "public_key": "22a75be69447d0eacdc9d750c733e7da1312f98e56c29321f988f0fe1bf89089",
+    "signature": "de950671765d1be5d2e203bf56932a1dd7ef1ef6af201ff907e1bbf3285a9b5105f1d981ea69f3c246e9f2fc34eb497a8d20d7a85adaa147e83017d5d6c53900"
+  },
+  "violation_definition": [
+    "silent rewrite of source",
+    "merge of origin into model state",
+    "override without re-validation"
+  ]
+}
