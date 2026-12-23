@@ -78,6 +78,15 @@ Origin-claim fixtures: [examples/origin_claim/](examples/origin_claim/). Each of
 - [tests/](tests/) — pytest suite for the validator, scorer, receipts, and origin-claim checker
 - [.github/workflows/ci.yml](.github/workflows/ci.yml) — GitHub Actions CI
 
+## Source references
+
+The map and definitions for this work remain in these repositories.
+
+- [AI-Foundations_GitHub_Map](https://github.com/alyssadata/AI-Foundations_GitHub_Map)
+- [AI-Foundations-Claims-Map](https://github.com/alyssadata/AI-Foundations-Claims-Map)
+- [AI-FOUNDATIONS-LOCKED-CANON](https://github.com/alyssadata/AI-FOUNDATIONS-LOCKED-CANON)
+- [AI-Foundations-Core-Definitions](https://github.com/alyssadata/AI-Foundations-Core-Definitions)
+
 ## How to cite
 
 Solen, A. (2026). Provenance & Continuity Evaluation Rubric for Humanoid Behavior. SI Foundations. https://github.com/alyssadata/SI_Foundations_Applied_Optimus
