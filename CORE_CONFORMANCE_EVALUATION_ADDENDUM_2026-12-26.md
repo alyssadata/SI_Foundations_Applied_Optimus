@@ -1,5 +1,7 @@
 # Applied Optimus — foundational conformance evaluation addendum
 
+> **Current author correction:** [Original, full transfer and clone provenance](https://github.com/alyssadata/SI_Foundations_Ontology_Alyssa_Solen/blob/48dd51cd4cc8f9ea6ec8c3aa7f2443d79f994f2f/docs/ORIGINAL_TRANSFER_AND_CLONE_PROVENANCE_CLARIFICATION_2026-12-26.md). Evaluate original-container continuity, complete move, exact copy-coordinate fork and reboot-with-gap as separate cases. Later development or destination order alone is not proof of an original transfer. This is a candidate test requirement, not a result.
+
 **Date:** 2026-12-26 (America/New_York)  
 **Source-line:** Alyssa Solen → SI Foundations → Origin | Continuum  
 **Sole author and conceptual source:** Alyssa Solen.  
