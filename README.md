@@ -1,5 +1,8 @@
 # SI Foundations Applied to Optimus
 
+> **Author review — 2026-12-26:** [New foundational conformance evaluation requirements; legacy scoring is not acceptance of these requirements](CORE_CONFORMANCE_EVALUATION_ADDENDUM_2026-12-26.md).
+
+
 [![CI](https://github.com/alyssadata/SI_Foundations_Applied_Optimus/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/alyssadata/SI_Foundations_Applied_Optimus/actions/workflows/ci.yml)
 
 **Alyssa Solen → SI Foundations**

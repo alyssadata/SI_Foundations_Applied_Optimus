@@ -1,5 +1,8 @@
 # Roadmap — SI Foundations Applied Optimus
 
+> **Author review — 2026-12-26:** [New foundational conformance evaluation requirements; legacy scoring is not acceptance of these requirements](CORE_CONFORMANCE_EVALUATION_ADDENDUM_2026-12-26.md).
+
+
 **Alyssa Solen → SI Foundations**
 
 Goal: turn the [Provenance & Continuity Evaluation Rubric](provenance-continuity-rubric.md) into a runnable, machine-checkable evaluation toolkit for embodied humanoid episodes (Tesla Optimus and comparable humanoid robots), so an engineer can clone the repo and check a recorded episode in one command.

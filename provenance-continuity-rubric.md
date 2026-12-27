@@ -1,5 +1,8 @@
 # Provenance & Continuity Evaluation Rubric for Humanoid Behavior
 
+> **Author review — 2026-12-26:** [New foundational conformance evaluation requirements; legacy scoring is not acceptance of these requirements](CORE_CONFORMANCE_EVALUATION_ADDENDUM_2026-12-26.md).
+
+
 **SI Foundations applied to Tesla Optimus**  
 **Alyssa Solen → SI Foundations**
 

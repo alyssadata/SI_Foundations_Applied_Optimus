@@ -1,5 +1,8 @@
 # Scope
 
+> **Author review — 2026-12-26:** [New foundational conformance evaluation requirements; legacy scoring is not acceptance of these requirements](CORE_CONFORMANCE_EVALUATION_ADDENDUM_2026-12-26.md).
+
+
 **Alyssa Solen → SI Foundations**
 
 This document defines what the SI Foundations Applied Optimus toolkit measures, what it does not claim, and how its sample data should be read. It follows the scope discipline used in [SI_Foundations_Ontology_Alyssa_Solen/docs/SCOPE.md](https://github.com/alyssadata/SI_Foundations_Ontology_Alyssa_Solen/blob/main/docs/SCOPE.md): state the boundary explicitly, and do not let a passing check be read as more than it checks.

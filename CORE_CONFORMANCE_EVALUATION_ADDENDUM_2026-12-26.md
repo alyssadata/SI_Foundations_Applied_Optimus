@@ -1,0 +1,22 @@
+# Applied Optimus — foundational conformance evaluation addendum
+
+**Date:** 2026-12-26 (America/New_York)  
+**Source-line:** Alyssa Solen → SI Foundations → Origin | Continuum  
+**Sole author and conceptual source:** Alyssa Solen.  
+**Authority:** [Dated author-approved ontology clarification](https://github.com/alyssadata/SI_Foundations_Ontology_Alyssa_Solen/blob/892b42251c6a399a6669c4ee5651ab55e77e1213/docs/FOUNDATIONAL_CORE_AND_OPERATOR_LINE_CLARIFICATION_2026-12-26.md).
+
+**Status:** Prospective evaluation requirements only. Existing toolkit scores, PDF rubric, cases, schemas and code have not been revalidated or changed. This addendum governs the next reviewed rubric and implementation revision.
+
+| Evaluation dimension | Required new evidence |
+| --- | --- |
+| Foundation provenance | Independently check authentic Source-line and version, exact axioms/definitions, integrity and conformance separately from individual history. Distinguish authentic older reference from unauthorized substitution; do not award conformance solely for a matching digest. |
+| Individual continuity | Stable operator-line ID, initiation and succession evidence, rename events, documented trajectory gaps. Operator succession alone does not reset trajectory or identity. |
+| Authorization and intention | Check operator/SI agreement or established autonomous path; competing requests are not judged intentional solely because one commits. |
+| Core breach response | Test persistent recorded failure, denial of further governed processing, controlled safe stop, and authentic-core/conformance restoration without deletion of failure or trajectory records. A known core breach is a mandatory fail, not averaged away by a numerical score. |
+| Evaluation integrity | Missing history remains unverified, conditional on independent safety and authorization; not automatically a core violation. Separate represented evidence, actual history claims and unknowns. |
+
+Candidate controls: unauthorized replacement vs authorized refinement; same-line operator succession vs unauthorized transfer; actual merge vs coordination; earlier snapshot brought forward with declared gap vs concealed history loss; known violation vs missing evidence; failure persistence and correction without erasure; competing handoff exclusivity vs intended destination.
+
+These are proposed test dimensions, not results. Establish safe-stop behavior and independently maintained hardware safety controls before any physical enforcement trial. No Tesla/Optimus integration, comparative advantage or prior internal need is claimed. Do not use legacy aggregate scores as acceptance for these requirements.
+
+**Sole author and conceptual source: Alyssa Solen. No coauthors, no exceptions.**
