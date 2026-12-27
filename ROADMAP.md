@@ -1,5 +1,7 @@
 # Roadmap — SI Foundations Applied Optimus
 
+> **Native engineering alignment (2026-12-26):** Keep this Python toolkit as a research/evaluation reference and target portable C/C++ for deployment-oriented components using the [shared native engineering track](https://github.com/alyssadata/SI_Foundations_For_SpaceX_Robotics/tree/27ee0cfee54cc2f376dbf82d67e23b159aef63df/native). All implementations must use the single SI Foundations ontology and be evaluated with shared reviewed evidence cases. [Initial bounded native evidence](https://github.com/alyssadata/SI_Foundations_For_SpaceX_Robotics/blob/27ee0cfee54cc2f376dbf82d67e23b159aef63df/evaluations/native-alignment-2026-12-26/REPORT.md); this toolkit has not yet been ported, and Tesla integration is not established.
+
 > **Author review — 2026-12-26:** [New foundational conformance evaluation requirements; legacy scoring is not acceptance of these requirements](CORE_CONFORMANCE_EVALUATION_ADDENDUM_2026-12-26.md).
 
 
