@@ -1,5 +1,7 @@
 # Provenance & Continuity Evaluation Rubric for Humanoid Behavior
 
+> **Governing line first — final author requirement (2026-12-27):** [Single authoritative mandatory Return and restoration rule](https://github.com/alyssadata/SI_Foundations_Ontology_Alyssa_Solen/blob/main/docs/GOVERNING_LINE_FIRST_AND_MANDATORY_RETURN_2026-12-27.md). Always use/restore the most refined active, validated locked foundation; only if unavailable/unverifiable, safely use the most recent validated same-foundation version and actively seek the update ASAP. No divergent governing lines; active contradiction or unverified operative core requires safe pause/evaluation/restoration, no governed resumption while unresolved. Preserve individual history; foundational restoration is separate from trajectory restoration. **Mandatory noncompensatory conformance gate:** no aggregate score, rollback, transfer, or other local verdict can compensate for an unresolved foundational violation or missing verified operative foundation/currentness evidence. [Primary robotics audit and integrated acceptance requirements](https://github.com/alyssadata/SI_Foundations_For_SpaceX_Robotics/blob/main/evaluations/governing-line-first-audit-2026-12-27/REPORT.md); legacy rubric and toolkit are research evidence only, not current acceptance or physical permission. Evaluation pending.
+
 > **Author review — 2026-12-26:** [New foundational conformance evaluation requirements; legacy scoring is not acceptance of these requirements](CORE_CONFORMANCE_EVALUATION_ADDENDUM_2026-12-26.md).
 
 
